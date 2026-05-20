@@ -42,5 +42,11 @@ dependencies {
     implementation libs.androidx.lifecycle.viewmodel.ktx
     implementation libs.androidx.lifecycle.livedata.ktx
     implementation libs.coil.kt
+<<<<<<< Updated upstream
     implementation("com.google.android.gms:play-services-location:21.3.0")
+=======
+    implementation libs.zxing.core
+    implementation("com.journeyapps:zxing-android-embedded:4.3.0")
+    implementation("com.google.zxing:core:3.5.3")
+>>>>>>> Stashed changes
 }

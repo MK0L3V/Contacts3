@@ -12,6 +12,8 @@ import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import kotlinx.coroutines.launch
+import com.journeyapps.barcodescanner.ScanContract
+import com.journeyapps.barcodescanner.ScanOptions
 
 class MainActivity : AppCompatActivity() {
 
@@ -27,6 +29,35 @@ class MainActivity : AppCompatActivity() {
             }
         }
     }
+
+    private val qrScanner =
+        registerForActivityResult(ScanContract()) { result ->
+
+            if(result.contents != null){
+
+                val vcf = result.contents
+
+                val contact = parseVcf(vcf)
+
+                if(contact != null){
+
+                    vm.addContact(contact)
+
+                    Toast.makeText(
+                        this,
+                        "Контактът е импортиран",
+                        Toast.LENGTH_LONG
+                    ).show()
+
+                }else{
+                    Toast.makeText(
+                        this,
+                        "Невалиден QR",
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }
+        }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -60,6 +91,18 @@ class MainActivity : AppCompatActivity() {
 
         findViewById<Button>(R.id.btnPick).setOnClickListener { pickImage.launch("image/*") }
 
+        findViewById<Button>(R.id.btnScanQR)
+            .setOnClickListener {
+
+                val options = ScanOptions()
+
+                options.setPrompt("Сканирай QR код?")
+                options.setBeepEnabled(true)
+                options.setOrientationLocked(false)
+
+                qrScanner.launch(options)
+            }
+
         btnAdd.setOnClickListener {
             val contact = Contact(
                 name = etName.text.toString(),
@@ -85,5 +128,49 @@ class MainActivity : AppCompatActivity() {
         email.setTextColor(if (isEmailValid || email.text.isEmpty()) Color.BLACK else Color.RED)
         phone.setTextColor(if (isPhoneValid || phone.text.isEmpty()) Color.BLACK else Color.RED)
         btn.isEnabled = isEmailValid && isPhoneValid && email.text.isNotEmpty()
+    }
+
+    private fun parseVcf(vcf:String): Contact?{
+
+        try{
+
+            var name=""
+            var phone=""
+            var email=""
+            var address=""
+
+            val lines=vcf.split("\n")
+
+            for(line in lines){
+
+                when{
+
+                    line.startsWith("FN:") ->
+                        name=line.removePrefix("FN:")
+
+                    line.startsWith("TEL:") ->
+                        phone=line.removePrefix("TEL:")
+
+                    line.startsWith("EMAIL:") ->
+                        email=line.removePrefix("EMAIL:")
+
+                    line.startsWith("ADR:") ->
+                        address=line.removePrefix("ADR:")
+                }
+            }
+
+            return Contact(
+                name=name,
+                phone=phone,
+                email=email,
+                address=address,
+                photoUrl="",
+                photoPath=""
+            )
+
+        }catch(e:Exception){
+
+            return null
+        }
     }
 }

@@ -37,6 +37,28 @@ class UpdateDeleteActivity : AppCompatActivity() {
         val btnUpdate = findViewById<Button>(R.id.btnUpdate)
         val btnDelete = findViewById<Button>(R.id.btnDelete)
         val btnMaps = findViewById<Button>(R.id.btnMaps)
+        val btnShowQr = findViewById<Button>(R.id.btnShowQr)
+        btnShowQr.setOnClickListener {
+            val vcfData = """
+                BEGIN:VCARD
+                VERSION:3.0
+                FN:${currentContact?.name}
+                N:${currentContact?.name};;;
+                TEL:${currentContact?.phone}
+                EMAIL:${currentContact?.email}
+                ADR:${currentContact?.address}
+                END:VCARD
+            """.trimIndent()
+
+            val b = Bundle()
+            b.putString("vcfData", vcfData)
+            b.putString("name", currentContact?.name)
+
+            val intent = Intent(this, QRCodeActivity::class.java)
+            intent.putExtras(b)
+            startActivity(intent, b)
+
+        }
 
 
         // Зареждане на данните на контакта асинхронно
