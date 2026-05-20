@@ -42,5 +42,4 @@ dependencies {
     implementation libs.androidx.lifecycle.viewmodel.ktx
     implementation libs.androidx.lifecycle.livedata.ktx
     implementation libs.coil.kt
-    implementation("com.google.android.gms:play-services-location:21.3.0")
 }

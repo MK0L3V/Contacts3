@@ -80,15 +80,44 @@ class UpdateDeleteActivity : AppCompatActivity() {
         }
 
 
-        btnMaps.setOnClickListener {
-            currentContact?.let{
-                val bundle = Bundle()
-                bundle.putString("CONTACT_NAME", it.name)
-                bundle.putString("CONTACT_ADDRESS", it.address)
+        btnUpdate.setOnClickListener {
+            currentContact?.let { contact ->
 
-                val intent = Intent(this, MapsActivity::class.java)
-                intent.putExtras(bundle)
-                startActivity(intent, bundle)
+                val phone = etPhone.text.toString().trim()
+                val email = etEmail.text.toString().trim()
+
+                val phoneRegex = Regex("^(\\+359|0)\\d{9}$")
+
+                val emailRegex = Regex("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$")
+
+                if (!phone.matches(phoneRegex)) {
+                    Toast.makeText(
+                        this,
+                        "Невалиден телефонен номер",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                    return@let
+                }
+
+                if (!email.matches(emailRegex)) {
+                    Toast.makeText(
+                        this,
+                        "Невалиден e-mail адрес",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                    return@let
+                }
+
+                val updatedContact = contact.copy(
+                    name = etName.text.toString(),
+                    phone = phone,
+                    email = email,
+                    address = etAddress.text.toString()
+                )
+
+                vm.updateContact(updatedContact)
+                Toast.makeText(this, "Контактът е обновен", Toast.LENGTH_SHORT).show()
+                finish()
             }
         }
     }
