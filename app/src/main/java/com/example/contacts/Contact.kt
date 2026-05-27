@@ -12,5 +12,26 @@ data class Contact (
     val email: String,
     val address: String,
     val photoUrl: String,
-    val photoPath: String
+    val photoPath: String,
+
+    // ---------- Полета за синхронизация (НОВО) ----------
+
+    // Уникален идентификатор, ОБЩ за всички устройства.
+    // Това е и ID на документа във Firestore.
+    val firebaseId: String = "",
+
+    // Версия на записа. Нараства при всяка локална промяна.
+    // Използва се за разрешаване на конфликти (по-високата версия печели).
+    val version: Long = 1L,
+
+    // true = има локални промени, които още НЕ са качени в облака.
+    val isDirty: Boolean = true,
+
+    // true = записът е изтрит ("надгробен запис" / tombstone).
+    // Не се показва в списъка, но се синхронизира, за да изчезне и от другите устройства.
+    val isDeleted: Boolean = false,
+
+    // Кога е променен за последно (милисекунди). Резервен критерий при конфликт.
+    val updatedAt: Long = System.currentTimeMillis()
+
 )

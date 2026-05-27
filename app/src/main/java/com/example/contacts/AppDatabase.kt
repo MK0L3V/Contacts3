@@ -5,7 +5,7 @@ import androidx.room.Database
 import androidx.room.Room
 import  androidx.room.*
 
-@Database(entities = [Contact::class], version = 1, exportSchema = false)
+@Database(entities = [Contact::class], version = 2, exportSchema = false)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun contactDao(): ContactDao
 
@@ -18,7 +18,9 @@ abstract class AppDatabase : RoomDatabase() {
                     context.applicationContext,
                     AppDatabase::class.java,
                     "contacts.db"
-                    ).build().also { INSTANCE = it }
+                    ).addMigrations(MIGRATION_1_2).
+
+                build().also { INSTANCE = it }
             }
 
     }

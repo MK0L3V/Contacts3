@@ -3,6 +3,10 @@ plugins {
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.ksp)
     alias(libs.plugins.google.android.libraries.mapsplatform.secrets.gradle.plugin)
+    // Add the Google services Gradle plugin
+    id 'com.google.gms.google-services'
+
+
 }
 
 android {
@@ -42,5 +46,19 @@ dependencies {
     implementation libs.androidx.lifecycle.viewmodel.ktx
     implementation libs.androidx.lifecycle.livedata.ktx
     implementation libs.coil.kt
-    implementation("com.google.android.gms:play-services-location:21.3.0")
+    implementation libs.zxing.core
+    // Import the Firebase BoM
+    implementation platform('com.google.firebase:firebase-bom:34.13.0')
+
+
+    // TODO: Add the dependencies for Firebase products you want to use
+    // When using the BoM, don't specify versions in Firebase dependencies
+    implementation 'com.google.firebase:firebase-analytics'
+
+    implementation("com.google.firebase:firebase-firestore")
+
+    // Позволява .await() върху Firebase Task в корутина.
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.8.1")
+
+
 }

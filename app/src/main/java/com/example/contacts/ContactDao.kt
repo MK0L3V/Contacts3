@@ -25,4 +25,15 @@ interface ContactDao {
     @Delete
     suspend fun delete(contact: Contact)
 
+    // ---------- Заявки за синхронизация (НОВО) ----------
+
+    // Намира локалния запис по неговия firebaseId (за съпоставяне с облака).
+    @Query("SELECT * FROM contacts WHERE firebaseId = :firebaseId LIMIT 1")
+    suspend fun getByFirebaseId(firebaseId: String): Contact?
+
+    // Реактивен поток с всички "мръсни" записи (с локални промени за качване).
+    @Query("SELECT * FROM contacts WHERE isDirty = 1")
+    fun observeDirty(): Flow<List<Contact>>
+
+
 }

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "123419768982",
+    "project_id": "contactsapp2026",
+    "storage_bucket": "contactsapp2026.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:123419768982:android:0ad62636542e6fec072ab7",
+        "android_client_info": {
+          "package_name": "com.example.contacts"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB3E1crAZRj36S1m_IzSO_uDX5PtmdeD-Q"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
